@@ -50,16 +50,16 @@ const struct _isr_table_entry __sw_isr_table _sw_isr_table[26] = {
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 10 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 11 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 12 */
-	{(const void *)0x10007e74, (ISR)0x100036c5}, /* 13 */
+	{(const void *)0x10008cc8, (ISR)0x10004445}, /* 13 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 14 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 15 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 16 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 17 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 18 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 19 */
-	{(const void *)0x10007e58, (ISR)0x1000767b}, /* 20 */
-	{(const void *)0x0, (ISR)z_irq_spurious}, /* 21 */
-	{(const void *)0x10007e90, (ISR)0x100030e9}, /* 22 */
+	{(const void *)0x10008cac, (ISR)0x10008469}, /* 20 */
+	{(const void *)0x10008c90, (ISR)0x10008469}, /* 21 */
+	{(const void *)0x10008ce4, (ISR)0x10003e69}, /* 22 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 23 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 24 */
 	{(const void *)0x0, (ISR)z_irq_spurious}, /* 25 */

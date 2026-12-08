@@ -875,14 +875,6 @@ pico_serial0: &uart0 {};
         status = "okay";
     };
 
-    water_level_depth_sensor: sensoradc_2 {
-        compatible = "custom,sensoradc";
-        io-channels = <&adc 1>;
-        min-adc = <450>;
-        max-adc = <3500>;
-        status = "okay";
-    };
-
     soil_moisture_sensor: sensoradc_3{
         compatible = "custom,sensoradc";
         io-channels = <&adc 2>;
@@ -894,8 +886,16 @@ pico_serial0: &uart0 {};
     ldr_sensor{
         compatible = "gpio-keys";
         ldr_sensor: ldr_sensor_irq_1{
-            gpios = <&gpio0 22 ((1 << 4) | (1 << 0))>;
+            gpios = <&gpio0 19 ((1 << 4) | (1 << 0))>;
             label ="LDR sensor";
+        };
+    };
+
+    motion_sensor{
+        compatible = "gpio-keys";
+        motion_sensor: motion_sensor_irq_1{
+            gpios = <&gpio0 20 ((1 << 4) | (1 << 0))>;
+            label ="Motion detected sensor";
         };
     };
 };
@@ -932,6 +932,27 @@ pico_serial0: &uart0 {};
 
 
 
+};
+
+
+&pinctrl{
+    uart1_default:uart1_default{
+        group1{
+            pinmux = <(((8) << 5) | ((2) << 0))>;
+        };
+
+        group2{
+            pinmux = <(((9) << 5) | ((2) << 0))>;
+            input-enable;
+        };
+    };
+};
+
+&uart1{
+    status = "okay";
+    current-speed = <9600>;
+    pinctrl-0 = <&uart1_default>;
+    pinctrl-names = "default";
 };
 # 0 "<command-line>" 2
 # 1 "/workdir/zephyrproject/zephyr/misc/empty_file.c"

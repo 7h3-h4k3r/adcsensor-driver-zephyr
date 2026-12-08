@@ -7,14 +7,6 @@
         status = "okay";
     };
 
-    water_level_depth_sensor: sensoradc_2 {
-        compatible = "custom,sensoradc";
-        io-channels = <&adc 1>; 
-        min-adc = <450>;
-        max-adc = <3500>;
-        status = "okay";
-    };
-
     soil_moisture_sensor: sensoradc_3{
         compatible = "custom,sensoradc";
         io-channels = <&adc 2>; 
@@ -26,8 +18,16 @@
     ldr_sensor{
         compatible = "gpio-keys";
         ldr_sensor: ldr_sensor_irq_1{
-            gpios = <&gpio0 22 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            gpios = <&gpio0 19 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
             label ="LDR sensor";
+        };
+    };
+
+    motion_sensor{
+        compatible = "gpio-keys";
+        motion_sensor: motion_sensor_irq_1{
+            gpios = <&gpio0 20 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+            label ="Motion detected sensor";
         };
     };
 };
@@ -64,4 +64,25 @@
 
 
    
+};
+
+
+&pinctrl{
+    uart1_default:uart1_default{
+        group1{
+            pinmux = <UART1_TX_P8>;
+        };
+        
+        group2{
+            pinmux = <UART1_RX_P9>;
+            input-enable;
+        };
+    };
+};
+
+&uart1{
+    status = "okay";
+    current-speed = <9600>;
+    pinctrl-0 = <&uart1_default>;
+    pinctrl-names = "default";
 };
